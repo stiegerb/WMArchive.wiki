@@ -5,12 +5,12 @@ Specs:
 
 - 8 Intel Haswell cores in 2 sockets, 4 MB L2 cache per core
 - 58 GB memory
-- Elasticsearch configured with a single node
+- Elasticsearch configured with a single node, no replicas. The whole cluster currently has about 900 shards.
 
 
 ### Injection tests
 
-Two different payloads were tested, either reading real fwjr samples from a copy of the mongodb, or generating dummy data from a sample by randomizing the time stamp and some of the string fields (see below for a code example). The data was read (or generated) before starting the injection to measure only the actual injection time without the time needed for reading or randomization.
+Two different payloads were tested, either reading real fwjr samples from a copy of the mongodb, or generating dummy data from a sample by randomizing the time stamp and some of the string fields (see below for a code example). The data was read (or generated) before starting the injection to measure only the actual injection time without the time needed for reading or randomization. Bulk size for 
 
 Some observations/results:
 
@@ -18,7 +18,7 @@ Some observations/results:
 - Using `helpers.parallel_bulk` can speed this up further (up to about 1800 docs/second), depending on the number of threads (tried 4 or 8) and chunk sizes (tried 500, 1000, 2000)
 - Injecting dummy data seems to run a bit faster, about 1600 docs/second on average (batches of 100'000 docs)
 - Injection rate does not seem to diminish with the size of the index (tested up to about 1 million docs)
-- Index size for 500'000 dummy documents is about 2.3 GB, almost exactly the size of the raw (formatted) json files used for injection
+- Index size for 500'000 dummy documents is about 2.3 GB, almost exactly the size of the raw (formatted) json files used for injection (~4.5 kB/doc). Non-formatted json is about 3.6 kB per doc.
 - During and immediately after injection, the index is about twice that size, but gets reduced within a few minutes
 - CPU and memory usage of elasticsearch process did not increase significantly during the test, however there were other tasks running concurrently so this is to be taken with a grain of salt. Could repeat the tests in isolation to get more meaningful numbers.
 - Data seemed to appear immediately indexed in the Kibana interface during injection. I.e. the data can be searched and visualized almost immediately after injection.
