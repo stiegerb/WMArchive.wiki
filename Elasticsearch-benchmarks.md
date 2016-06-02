@@ -5,12 +5,12 @@ Specs:
 
 - 8 Intel Haswell cores in 2 sockets, 4 MB L2 cache per core
 - 58 GB memory
-- Elasticsearch configured with a single node, no replicas. The whole cluster currently has about 900 shards.
+- Elasticsearch configured with one node, 5 shards per index, one replica
 
 
 ### Injection tests
 
-Two different payloads were tested, either reading real fwjr samples from a copy of the mongodb, or generating dummy data from a sample by randomizing the time stamp and some of the string fields (see below for a code example). The data was read (or generated) before starting the injection to measure only the actual injection time without the time needed for reading or randomization. Bulk size for 
+Two different payloads were tested, either reading real fwjr samples from a copy of the mongodb, or generating dummy data from a sample by randomizing the time stamp and some of the string fields (see below for a code example). The data was read (or generated) before starting the injection to measure only the actual injection time without the time needed for reading or randomization. Chunk size for `helpers.bulk` is 1000, i.e. a bulk size of about 3–5 MB.
 
 Some observations/results:
 
